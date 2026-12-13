@@ -1,0 +1,8 @@
+{
+  "admin/network/f50devices": {
+    "title": "设备管理",
+    "order": 15,
+    "action": { "type": "view", "path": "f50devices/index" },
+    "depends": { "acl": ["luci-app-f50devices"] }
+  }
+}

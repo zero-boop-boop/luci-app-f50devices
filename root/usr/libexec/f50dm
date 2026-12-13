@@ -1,0 +1,15 @@
+#!/usr/bin/lua
+-- SPDX-License-Identifier: MIT
+local json=require 'luci.jsonc'
+local core=require 'f50dm'
+local op=arg[1]
+if op=='daemon' then core.daemon()
+elseif op=='enforce' then core.enforce()
+elseif op=='flush' then print(json.stringify(core.flush()))
+elseif op=='release' then core.release()
+elseif op=='action' then
+    local r=json.parse(io.read('*a')) or {}
+    local ok,result=pcall(core.action,r.op,r.mac,r.name)
+    print(json.stringify(ok and result or {error=tostring(result)}))
+elseif op=='status' then print(json.stringify(core.status()))
+else io.stderr:write('不支持的命令\n');os.exit(1) end

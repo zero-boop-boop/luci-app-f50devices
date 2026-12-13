@@ -1,0 +1,11 @@
+#!/usr/bin/lua
+-- SPDX-License-Identifier: MIT
+local json=require 'luci.jsonc'
+local r=json.parse(io.read('*a'))
+if type(r)~='table' then print('{"error":"请求格式无效"}');os.exit(0) end
+local op=arg[1]=='rename' and 'rename' or r.op
+if arg[1]~='rename' and op~='kick' and op~='block' and op~='unblock' then
+    print('{"error":"操作无效"}');os.exit(0)
+end
+local ok,result=pcall(require('f50dm').action,op,r.mac,r.name)
+print(json.stringify(ok and result or {error=tostring(result)}))

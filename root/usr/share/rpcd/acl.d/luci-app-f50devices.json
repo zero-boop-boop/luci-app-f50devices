@@ -1,0 +1,7 @@
+{
+  "luci-app-f50devices": {
+    "description": "设备管理：查看设备和流量、修改备注及连接控制",
+    "read": { "ubus": { "luci.f50devices": ["status"] } },
+    "write": { "ubus": { "luci.f50devices": ["rename", "control"] } }
+  }
+}

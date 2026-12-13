@@ -1,0 +1,16 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+case "$1" in
+list) printf '%s\n' '{"status":{},"rename":{"mac":"","name":""},"control":{"mac":"","op":""}}' ;;
+call)
+    case "$2" in
+    status) exec /usr/libexec/f50dm status ;;
+    rename|control)
+        # jsonfilter never interpolates input into a shell command. The Lua
+        # entry validates all fields; separate ACL write methods guard mutations.
+        exec flock -x /var/lock/f50dm.lock /usr/bin/lua /usr/libexec/f50dm-rpc "$2"
+        ;;
+    *) exit 1 ;;
+    esac ;;
+*) exit 1 ;;
+esac

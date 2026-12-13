@@ -1,0 +1,2 @@
+config settings 'main'
+	# Installer pins the current management computer here.
