@@ -199,6 +199,20 @@ local function advance(r,u,d,same_epoch,today,now)
         du=u>=r.up and u-r.up or u;dd=d>=r.down and d-r.down or d
     else du=u;dd=d end
     if r.day~=today then r.today_up=0;r.today_down=0;r.day=today end
+    -- v0.1 has lifetime and daily counters only. Never assume that
+    -- lifetime traffic predating this calendar month belongs to it.
+    local month=today:sub(1,7)
+    if r.month~=month or type(r.month_bytes)~='number' then
+        if not r.month and r.since and day(r.since):sub(1,7)==month then
+            r.month_bytes=r.total_up+r.total_down
+        elseif not r.month then
+            r.month_bytes=r.today_up+r.today_down
+        else
+            r.month_bytes=0
+        end
+        r.month=month
+    end
+    r.month_bytes=r.month_bytes+du+dd
     r.total_up=r.total_up+du;r.total_down=r.total_down+dd
     r.today_up=r.today_up+du;r.today_down=r.today_down+dd
     r.up=u;r.down=d
@@ -299,7 +313,13 @@ function M.daemon()
                 if rc~=0 then error('封禁规则同步失败：'..(read(RUN..'/enforce.out') or ''):sub(1,200)) end
                 last_enforce=mono
             end
-            local rows={}; local sum,online_count=0,0
+            local rows={}; local sum,monthly,online_count=0,0,0
+            local month=today:sub(1,7)
+            if s.month~=month then
+                local first=day(s.since)
+                s.month_start=not s.month and (first:sub(1,7)==month and first or today) or month..'-01'
+                s.month=month
+            end
             local epoch=boot..':'..gen
             local dt=(s.epoch==epoch and mono-(s.mono or mono) or 0)
             for m in pairs(known) do
@@ -316,9 +336,9 @@ function M.daemon()
                     wireless=online[m] and online[m].wireless or false,
                     blocked=c.blocked or false,protected=protected[m] or false,
                     up_rate=dt>0 and du/dt or nil,down_rate=dt>0 and dd/dt or nil,
-                    today=r.today_up+r.today_down,total=r.total_up+r.total_down,
+                    today=r.today_up+r.today_down,monthly=r.month_bytes,total=r.total_up+r.total_down,
                     total_up=r.total_up,total_down=r.total_down,since=r.since}
-                sum=sum+r.today_up+r.today_down
+                sum=sum+r.today_up+r.today_down;monthly=monthly+r.month_bytes
             end
             table.sort(rows,function(a,b)
                 if a.online~=b.online then return a.online end
@@ -327,8 +347,8 @@ function M.daemon()
             end)
             s.epoch=epoch;s.mono=mono;s.ports=signature
             atomic(RUN..'/state.json',json.stringify(s))
-            atomic(RUN..'/status.json',json.stringify({version='0.1.0',updated=now,devices=rows,
-                online=online_count,today=sum,day=today,since=s.since,interfaces=p,
+            atomic(RUN..'/status.json',json.stringify({version='0.2.0',updated=now,devices=rows,
+                online=online_count,today=sum,day=today,monthly=monthly,month_start=s.month_start,since=s.since,interfaces=p,
                 sample_seconds=2,checkpoint_seconds=300,timezone='Asia/Shanghai',
                 scope='接入接口上的设备 IPv4/IPv6 单播收发，包含局域网和路由器管理流量；不等同运营商计费。',
                 health='正常'}))

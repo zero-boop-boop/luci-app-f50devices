@@ -37,7 +37,7 @@ return view.extend({
     },
     showError: function(text) {
         this.notice.hidden = false; setText(this.notice, text);
-        setText(this.onlineValue, '—'); setText(this.todayValue, '—');
+        setText(this.onlineValue, '—'); setText(this.todayValue, '—'); setText(this.monthValue, '—');
         Object.keys(this.cards || {}).forEach(L.bind(function(m) {
             var c = this.cards[m]; setText(c.down, '—');setText(c.up, '—');
             [c.kick,c.block].forEach(function(b) { b.disabled = true; });
@@ -108,6 +108,9 @@ return view.extend({
         }
         this.notice.hidden = true;
         setText(this.onlineValue, s.online); setText(this.todayValue, bytes(s.today));
+        setText(this.monthValue, bytes(s.monthly));
+        setText(this.monthNote, s.month_start && s.month_start.slice(-2) !== '01'
+            ? '从 ' + s.month_start.slice(5).replace('-', ' 月 ') + ' 日起统计' : '每月 1 日归零');
         setText(this.timestamp, '每 2 秒更新 · ' + s.day + '（北京时间）');
         var seen = {}, inactive = 0, active = 0, lists = [this.onlineList, this.offlineList];
         s.devices.forEach(L.bind(function(d) {
@@ -135,12 +138,13 @@ return view.extend({
         setText(this.offlineTitle, '已离线与已封禁 · ' + inactive + ' 台');
         setText(this.scope, s.scope);
         var since = new Date(s.since * 1000).toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' });
-        setText(this.persistence, '累计从 ' + since + ' 开始；重启保留，每 5 分钟保存，突然断电最多丢失最近 5 分钟。今日流量按北京时间零点归零。设备更换随机地址后会作为新设备统计。');
+        setText(this.persistence, '累计从 ' + since + ' 开始；重启保留，每 5 分钟保存，突然断电最多丢失最近 5 分钟。按北京时间，今日流量每天零点归零，当月流量每月 1 日零点归零。设备更换随机地址后会作为新设备统计。');
     },
     render: function(s) {
         this.cards = {};this.devices = {};this.pending = {};
         this.readonly = !L.hasViewPermission();
         this.onlineValue = E('strong'); this.todayValue = E('strong');
+        this.monthValue = E('strong'); this.monthNote = E('small', { 'class': 'f50-period' });
         this.timestamp = E('span', { 'class': 'f50-subtle' });
         this.notice = E('div', { 'class': 'f50-notice', role: 'status', hidden: true });
         this.onlineList = E('div', { 'class': 'f50-grid' });this.offlineList = E('div', { 'class': 'f50-grid' });
@@ -149,12 +153,13 @@ return view.extend({
         this.offline = E('details', { 'class': 'f50-offline', hidden: true }, [this.offlineTitle,this.offlineList]);
         this.scope = E('p');this.persistence = E('p');
         var root = E('div', { id: 'f50dm' }, [
-            E('link', { rel: 'stylesheet', href: L.resource('view/f50devices/style.css') }),
+            E('link', { rel: 'stylesheet', href: L.resource('view/f50devices/style.css') + '?v=0.2.0' }),
             E('header', { 'class': 'f50-header' }, [E('div', {}, [E('h2', {}, '设备管理'), E('p', { 'class': 'f50-subtle' }, '连接清晰可见，管理触手可及。')]),
                 E('button', { 'class': 'btn f50-refresh', title: '刷新设备数据', click: L.bind(this.refresh, this) }, '↻ 刷新')]),
             E('section', { 'class': 'f50-overview', 'aria-label': '设备与流量概览' }, [
                 E('div', { 'class': 'f50-overview-item f50-online' }, [E('span', {}, '当前在线设备'), E('div', {}, [this.onlineValue,E('small', {}, '台')])]),
-                E('div', { 'class': 'f50-overview-item' }, [E('span', {}, '今日累计流量'), E('div', {}, this.todayValue)])
+                E('div', { 'class': 'f50-overview-item' }, [E('span', {}, '今日累计流量'), E('div', {}, this.todayValue)]),
+                E('div', { 'class': 'f50-overview-item' }, [E('span', {}, '当月累计流量'), E('div', {}, this.monthValue), this.monthNote])
             ]),
             E('div', { 'class': 'f50-list-heading' }, [E('h3', {}, '我的设备'),this.timestamp]),
             this.notice,this.onlineList,this.empty,this.offline,

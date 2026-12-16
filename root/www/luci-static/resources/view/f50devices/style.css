@@ -5,11 +5,11 @@
 #f50dm h2{font-size:27px;font-weight:700;margin:0 0 8px;letter-spacing:.02em;border:0;padding:0;color:inherit}
 #f50dm .f50-subtle{color:var(--f50-muted);font-size:13px;line-height:1.7;margin:0}
 #f50dm .f50-refresh{border-radius:12px;padding:9px 15px;white-space:nowrap;background:transparent;border:1px solid var(--f50-line);color:inherit;box-shadow:none}
-#f50dm .f50-overview{display:grid;grid-template-columns:1fr 1fr;padding:30px 34px;background:var(--f50-bg);border:1px solid var(--f50-line);border-radius:22px;margin-bottom:30px;box-shadow:0 5px 24px rgba(30,50,70,.025)}
-#f50dm .f50-overview-item{min-width:0}#f50dm .f50-overview-item+div{padding-left:34px;border-left:1px solid var(--f50-line)}
+#f50dm .f50-overview{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:26px 30px;background:var(--f50-bg);border:1px solid var(--f50-line);border-radius:22px;margin-bottom:30px;box-shadow:0 5px 24px rgba(30,50,70,.025)}
+#f50dm .f50-overview-item{min-width:0;grid-column:span 2}#f50dm .f50-overview-item+div{padding-left:clamp(12px,2vw,30px);border-left:1px solid var(--f50-line)}
 #f50dm .f50-overview-item>span{font-size:14px;color:var(--f50-muted)}
 #f50dm .f50-overview-item>div{margin-top:12px;display:flex;align-items:baseline;gap:10px;line-height:1.2}
-#f50dm .f50-overview strong{font-size:clamp(27px,3.4vw,42px);font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#f50dm .f50-overview strong{font-size:clamp(22px,3vw,40px);font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 #f50dm .f50-online strong{color:var(--f50-green);font-size:46px}#f50dm .f50-online small{font-size:15px;color:var(--f50-muted)}
 #f50dm .f50-list-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 14px}
 #f50dm .f50-list-heading h3{font-size:16px;font-weight:650;margin:0;color:inherit}
@@ -42,4 +42,15 @@
 @media(prefers-color-scheme:dark){#f50dm{--f50-bg:rgba(35,37,41,.78);--f50-line:rgba(180,190,205,.13);--f50-muted:#969da7;--f50-green:#66be83;--f50-red:#e57770}}
 html[data-darkmode=true] #f50dm,html.dark #f50dm,body.dark #f50dm,body[data-theme=dark] #f50dm{--f50-bg:rgba(35,37,41,.78);--f50-line:rgba(180,190,205,.13);--f50-muted:#969da7;--f50-green:#66be83;--f50-red:#e57770}
 @media(max-width:850px){#f50dm .f50-grid{grid-template-columns:1fr}#f50dm .f50-stat strong{font-size:22px}}
-@media(max-width:480px){#f50dm .f50-header{margin-top:0;margin-bottom:18px}#f50dm h2{font-size:24px}#f50dm .f50-overview{padding:24px 20px;border-radius:18px;margin-bottom:24px}#f50dm .f50-overview-item+div{padding-left:20px}#f50dm .f50-overview-item>span{font-size:12px}#f50dm .f50-overview strong{font-size:27px}#f50dm .f50-online strong{font-size:37px}#f50dm .f50-card{padding:21px 20px 17px}#f50dm .f50-list-heading{flex-wrap:wrap;gap:5px}#f50dm .f50-device-name{font-size:18px}#f50dm .f50-refresh{padding:8px 11px}#f50dm .f50-stat strong{font-size:21px}#f50dm .f50-stats{column-gap:12px}}
+@media(max-width:480px){#f50dm .f50-header{margin-top:0;margin-bottom:18px}#f50dm h2{font-size:24px}#f50dm .f50-overview{padding:24px 20px;border-radius:18px;margin-bottom:24px}#f50dm .f50-overview-item+div{padding-left:20px}#f50dm .f50-overview-item>span{font-size:12px}#f50dm .f50-overview strong{font-size:clamp(17px,5.5vw,26px)}#f50dm .f50-online strong{font-size:37px}#f50dm .f50-card{padding:21px 20px 17px}#f50dm .f50-list-heading{flex-wrap:wrap;gap:5px}#f50dm .f50-device-name{font-size:18px}#f50dm .f50-refresh{padding:8px 11px}#f50dm .f50-stat strong{font-size:21px}#f50dm .f50-stats{column-gap:12px}}
+
+#f50dm .f50-overview{container-type:inline-size}
+#f50dm .f50-period{display:block;margin-top:6px;color:var(--f50-muted);font-size:12px}
+@container (max-width:640px){
+ #f50dm .f50-overview .f50-online{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--f50-line);padding-bottom:12px;margin-bottom:16px}
+ #f50dm .f50-overview .f50-online>div{margin-top:0;gap:5px}
+ #f50dm .f50-overview .f50-online strong{font-size:26px}
+ #f50dm .f50-overview-item:nth-child(2){border:0;padding-left:0;grid-column:1/4}
+ #f50dm .f50-overview-item:nth-child(3){grid-column:4/7}
+ #f50dm .f50-overview-item strong{font-size:clamp(16px,6.5cqw,26px)}
+}
