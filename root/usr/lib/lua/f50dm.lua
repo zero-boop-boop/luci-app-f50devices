@@ -347,7 +347,7 @@ function M.daemon()
             end)
             s.epoch=epoch;s.mono=mono;s.ports=signature
             atomic(RUN..'/state.json',json.stringify(s))
-            atomic(RUN..'/status.json',json.stringify({version='0.2.0',updated=now,devices=rows,
+            atomic(RUN..'/status.json',json.stringify({version='0.2.1',updated=now,devices=rows,
                 online=online_count,today=sum,day=today,monthly=monthly,month_start=s.month_start,since=s.since,interfaces=p,
                 sample_seconds=2,checkpoint_seconds=300,timezone='Asia/Shanghai',
                 scope='接入接口上的设备 IPv4/IPv6 单播收发，包含局域网和路由器管理流量；不等同运营商计费。',

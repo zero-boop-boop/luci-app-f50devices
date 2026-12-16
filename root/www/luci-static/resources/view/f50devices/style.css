@@ -45,7 +45,6 @@ html[data-darkmode=true] #f50dm,html.dark #f50dm,body.dark #f50dm,body[data-them
 @media(max-width:480px){#f50dm .f50-header{margin-top:0;margin-bottom:18px}#f50dm h2{font-size:24px}#f50dm .f50-overview{padding:24px 20px;border-radius:18px;margin-bottom:24px}#f50dm .f50-overview-item+div{padding-left:20px}#f50dm .f50-overview-item>span{font-size:12px}#f50dm .f50-overview strong{font-size:clamp(17px,5.5vw,26px)}#f50dm .f50-online strong{font-size:37px}#f50dm .f50-card{padding:21px 20px 17px}#f50dm .f50-list-heading{flex-wrap:wrap;gap:5px}#f50dm .f50-device-name{font-size:18px}#f50dm .f50-refresh{padding:8px 11px}#f50dm .f50-stat strong{font-size:21px}#f50dm .f50-stats{column-gap:12px}}
 
 #f50dm .f50-overview{container-type:inline-size}
-#f50dm .f50-period{display:block;margin-top:6px;color:var(--f50-muted);font-size:12px}
 @container (max-width:640px){
  #f50dm .f50-overview .f50-online{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--f50-line);padding-bottom:12px;margin-bottom:16px}
  #f50dm .f50-overview .f50-online>div{margin-top:0;gap:5px}

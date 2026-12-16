@@ -2,7 +2,7 @@
 
 在 OpenWrt 的 LuCI 后台打开 **网络 → 设备管理**，就能看到谁在联网、每台设备用了多少流量，并直接修改备注或管理连接。页面每 2 秒更新一次，手机和电脑都能用。
 
-[下载安装包](https://github.com/zero-boop-boop/luci-app-f50devices/releases/tag/v0.2.0) · [兼容性与实测](docs/validation.md) · [统计原理与维护](docs/guide.md) · [MIT 许可证](LICENSE)
+[下载安装包](https://github.com/zero-boop-boop/luci-app-f50devices/releases/tag/v0.2.1) · [兼容性与实测](docs/validation.md) · [统计原理与维护](docs/guide.md) · [MIT 许可证](LICENSE)
 
 ![中文设备管理页面，展示电脑和手机的流量、网速及连接控制](docs/preview.png)
 
@@ -26,14 +26,14 @@
 
 ## 安装
 
-1. 从 [v0.2.0 发布页](https://github.com/zero-boop-boop/luci-app-f50devices/releases/tag/v0.2.0) 下载 `f50-device-manager-0.2.0.tar.gz` 和同名的 `.sha256` 文件。将两者上传到路由器的 `/tmp` 目录。
+1. 从 [v0.2.1 发布页](https://github.com/zero-boop-boop/luci-app-f50devices/releases/tag/v0.2.1) 下载 `f50-device-manager-0.2.1.tar.gz` 和同名的 `.sha256` 文件。将两者上传到路由器的 `/tmp` 目录。
 2. 用管理员身份通过 SSH 登录路由器，执行下列命令。校验通过后，按提示输入管理终端的 MAC 地址。
 
 ```sh
 cd /tmp &&
-sha256sum -c f50-device-manager-0.2.0.tar.gz.sha256 &&
+sha256sum -c f50-device-manager-0.2.1.tar.gz.sha256 &&
 workdir="$(mktemp -d /tmp/f50dm-install.XXXXXX)" &&
-tar -xzf f50-device-manager-0.2.0.tar.gz -C "$workdir" &&
+tar -xzf f50-device-manager-0.2.1.tar.gz -C "$workdir" &&
 cd "$workdir" &&
 printf '管理终端 MAC 地址 > ' &&
 read -r management_mac &&
@@ -48,7 +48,7 @@ sh install.sh "$management_mac"
 
 插件在终端接入端口按 MAC 统计 IPv4 和 IPv6 单播流量。透明代理的隧道和外网连接不会再次相加。局域网互传、管理页面访问和协议开销也会计入，**无法直接与运营商账单对比**。
 
-按北京时间，今日流量每天零点归零，当月流量每月 1 日零点归零。升级时保留可确认属于本月的用量。旧记录跨月且无法拆分时，只接续今日数据，页面标注起算日。累计从首次启用时开始，正常重启保留。采集服务约每 5 分钟写入一次存储，突然断电可能损失最近一次保存后的增量。
+按北京时间，今日流量每天零点归零，当月流量每月 1 日零点归零。升级时保留可确认属于本月的用量。旧记录跨月且无法拆分时，只接续今日数据。累计从首次启用时开始，正常重启保留。采集服务约每 5 分钟写入一次存储，突然断电可能损失最近一次保存后的增量。
 
 ## 源码构建与卸载
 

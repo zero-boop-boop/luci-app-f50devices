@@ -21,7 +21,7 @@ files['manifest.txt'] = ''.join(p + '\n' for p in manifest).encode()
 files['SHA256SUMS'] = ''.join(hashlib.sha256(b).hexdigest() + '  ' + p + '\n' for p, b in files.items()).encode()
 def executable(name):
     return name.endswith('.sh') or '/etc/init.d/' in name or '/usr/libexec/' in name
-dest = OUT / 'f50-device-manager-0.2.0.tar.gz'
+dest = OUT / 'f50-device-manager-0.2.1.tar.gz'
 # Fix gzip and tar metadata so identical source yields identical SHA256.
 import gzip
 with dest.open('wb') as raw, gzip.GzipFile(filename='', fileobj=raw, mode='wb', mtime=0) as gz, tarfile.open(fileobj=gz, mode='w') as tar:
